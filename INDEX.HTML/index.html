@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1f44">
+<title>Crypto Giveaway Event</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9eef7; --card:#ffffff; --ink:#0a1f44; --ink2:#1d3459;
+    --muted:#5f6f8c; --faint:#8b99b3; --line:#d5deec; --line2:#c2cee2;
+    --blue:#12295c; --blue2:#1b3a8c; --blue-soft:#e6ecf8;
+    --red:#b22234; --red-soft:#fbeaec; --red-line:#e9bcc2;
+    --green:#0d7a55; --radius:16px; --shadow:0 8px 24px rgba(10,31,68,.08);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+  .shell{
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 420px at 50% -140px, #ffffff 0%, rgba(255,255,255,0) 62%),
+      repeating-linear-gradient(0deg, rgba(18,41,92,.05) 0 1px, transparent 1px 34px),
+      repeating-linear-gradient(90deg, rgba(18,41,92,.05) 0 1px, transparent 1px 34px),
+      linear-gradient(180deg,#f7f9fd 0%, var(--bg) 46%, #e3eaf5 100%);
+    color:var(--ink); min-height:100vh;
+  }
+  .stripe{height:4px;background:linear-gradient(90deg,var(--red) 0 33.33%,#ffffff 33.33% 66.66%,var(--blue2) 66.66% 100%)}
+  .col{max-width:620px;margin:0 auto;padding:0 18px 40px}
+
+  /* ---------- header ---------- */
+  .topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(247,249,253,.85);border-bottom:1px solid var(--line)}
+  .brandrow{display:flex;align-items:center;justify-content:center;padding:12px 18px 6px;max-width:620px;margin:0 auto}
+  .brand{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+  .brandbtn{display:flex;align-items:center;gap:7px;background:none;border:0;padding:4px;cursor:pointer;color:var(--ink)}
+
+  .ticker{display:flex;gap:10px;overflow-x:auto;padding:0 18px 12px;max-width:620px;margin:0 auto;scrollbar-width:none;justify-content:center}
+  .ticker::-webkit-scrollbar{display:none}
+  .pill{flex:0 0 auto;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 10px;box-shadow:0 2px 6px rgba(10,31,68,.05)}
+  .dotlive{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(178,34,52,.16);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .pill .px{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .pill .pc{font-size:12px;font-weight:600;color:var(--red);font-variant-numeric:tabular-nums}
+  .coin{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+  .coin.btc{background:#f7931a} .coin.eth{background:#8b5cf6}
+  .coin.sm{width:22px;height:22px}
+  .coin svg{width:60%;height:60%;display:block}
+
+  .subbar{display:flex;gap:8px;align-items:center;padding:10px 18px;max-width:620px;margin:0 auto;border-bottom:1px solid var(--line)}
+  .ghost{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--blue);background:#fff;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;cursor:pointer;transition:.15s}
+  .ghost:hover{background:var(--blue-soft);border-color:#a9bbd8}
+  .ghost svg{width:13px;height:13px}
+
+  /* ---------- generic ---------- */
+  .page{animation:rise .3s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:14px;font-size:15.5px;font-weight:700;cursor:pointer;border:1.5px solid transparent;transition:transform .14s, box-shadow .14s, background .14s, border-color .14s;font-family:inherit;width:100%}
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:linear-gradient(180deg,#1b3a8c,#12295c);color:#fff;box-shadow:0 10px 22px rgba(10,31,68,.26)}
+  .btn-primary:hover{box-shadow:0 14px 28px rgba(10,31,68,.34)}
+  .btn-outline{background:#fff;color:var(--red);border-color:var(--red-line)}
+  .btn-outline:hover{background:var(--red-soft);border-color:#dda3ab}
+  .btn-sm{width:auto;padding:10px 16px;font-size:13px;border-radius:11px}
+  .muted{color:var(--muted)} .tiny{font-size:12px} .sm{font-size:13px}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:34px;text-align:center}
+  .avatarwrap{position:relative;width:112px;height:112px;margin:0 auto 16px}
+  .avatarring{position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,#c9535f,#1b3a8c,#ffffff,#1b3a8c,#c9535f);animation:spin 7s linear infinite;opacity:.6}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .avatar{position:relative;width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid #fff;background:#c3d0e6;display:grid;place-items:center;font-size:34px;font-weight:700;color:#3a5480;overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .namerow{display:inline-flex;align-items:center;gap:7px;font-size:21px;font-weight:700}
+  .check{width:19px;height:19px;border-radius:50%;background:var(--blue2);display:grid;place-items:center;flex:0 0 auto}
+  .check svg{width:11px;height:11px}
+  .verif{display:inline-flex;align-items:center;gap:7px;margin-top:11px;padding:6px 13px;border-radius:999px;border:1px solid var(--red-line);background:#fdf3f4;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#9c1f2f;text-transform:uppercase}
+  .h1{font-size:26px;font-weight:700;margin:24px 0 4px;letter-spacing:-.02em}
+  .h2{font-size:clamp(30px,7.6vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0 0 16px;background:linear-gradient(180deg,#0a1f44,#1b3a8c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .lede{font-size:15.5px;line-height:1.6;color:var(--muted);max-width:430px;margin:0 auto}
+  .chips{display:flex;flex-direction:column;gap:9px;align-items:center;margin:24px 0 26px;font-size:13.5px;color:var(--ink2);font-weight:500}
+  .chips span{display:inline-flex;align-items:center;gap:8px}
+  .chips svg{width:15px;height:15px;color:var(--blue2)}
+
+  .actions{display:flex;flex-direction:column;gap:11px}
+  .actions.row{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px}
+  .actions.row .btn{width:auto;padding:13px 22px;font-size:14.5px;border-radius:12px}
+
+  /* ---------- section ---------- */
+  .sec{margin-top:34px}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .sec-title{font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .sec-sub{font-size:13.5px;color:var(--muted);text-align:center;margin:-4px 0 18px}
+  .live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+
+  .fcard{position:relative;overflow:hidden;padding:26px 20px;text-align:center;margin-bottom:12px}
+  .fcard::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent,var(--blue2))}
+  .icontile{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;margin:0 auto 14px;background:var(--tint,#e6ecf8)}
+  .icontile svg{width:22px;height:22px;color:var(--accent,var(--blue2))}
+  .eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+  .fcard h3{font-size:19px;font-weight:700;margin:9px 0 8px;letter-spacing:-.01em}
+  .fcard p{font-size:13.5px;line-height:1.6;color:var(--muted);margin:0}
+
+  /* ---------- media ---------- */
+  .hero-media{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#0a1f44;box-shadow:var(--shadow)}
+  .hero-media img,.hero-media video{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+  .badge-today{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(10,31,68,.85);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.12em;padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+  .badge-today i{width:6px;height:6px;border-radius:50%;background:#ef4444;animation:pulse 1.6s infinite}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .gitem{position:relative;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:#d3ddee;cursor:pointer;aspect-ratio:4/3}
+  .gitem img,.gitem video{width:100%;height:100%;object-fit:cover;display:block}
+  .gitem .cap{position:absolute;inset:auto 0 0 0;padding:18px 9px 8px;font-size:11px;font-weight:600;color:#fff;background:linear-gradient(180deg,transparent,rgba(4,12,30,.82))}
+  .gitem .play{position:absolute;inset:0;margin:auto;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+  .gitem .play svg{width:15px;height:15px;color:var(--ink);margin-left:2px}
+
+  /* ---------- tiers ---------- */
+  .tiers{overflow:hidden}
+  .tier{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:15px 16px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink2)}
+  .tier:last-child{border-bottom:0}
+  .tier b{color:var(--ink);font-weight:700}
+  .tier .arrow{color:var(--faint)}
+  .bonus{margin-left:auto;font-size:11px;font-weight:700;color:var(--red);background:var(--red-soft);padding:4px 9px;border-radius:7px;white-space:nowrap}
+  .tierwrap{position:relative}
+  .tierwrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 72%,rgba(255,255,255,.9))}
+  .exlabel{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+
+  /* ---------- countdown / pay ---------- */
+  .countdown{display:flex;align-items:center;justify-content:center;gap:10px;padding:20px;border:1px solid var(--red-line);border-radius:14px;background:linear-gradient(180deg,#fdf6f7,#fbecee)}
+  .countdown svg{color:var(--red)}
+  .countdown .cd{font-size:34px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .paycard{padding:20px}
+  .fieldlabel{font-size:14px;font-weight:600;margin:0 0 10px}
+  .qrbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:12px;border:1px solid var(--line2);background:#f2f5fb;color:var(--blue);font-weight:600;font-size:13.5px;cursor:pointer}
+  .qrbtn:hover{background:var(--blue-soft)}
+  .addrbox{margin-top:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;padding:13px;border:1px solid var(--line);border-radius:11px;background:#fbfcff;word-break:break-all;line-height:1.55}
+  .scan{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px;margin-top:18px;border:1px dashed #b8c6dc;border-radius:14px;background:#f6f9fd;text-align:center;font-size:13.5px;font-weight:600;color:var(--ink2)}
+  .spinner{width:17px;height:17px;border:2px solid #c2cee2;border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite}
+
+  /* ---------- tx ---------- */
+  .txlist{overflow:hidden}
+  .tx{display:flex;align-items:center;gap:11px;padding:14px 16px;border-bottom:1px solid var(--line);transition:background .4s}
+  .tx:last-child{border-bottom:0}
+  .tx .who{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--muted)}
+  .tx .amt{text-align:right;font-size:13.5px;font-weight:700;margin-left:auto}
+  .tx .time{display:block;margin-top:5px;font-size:10.5px;font-weight:500;color:var(--faint)}
+  .tx.new{animation:flash 2s ease}
+  @keyframes flash{0%{background:#fdf0f1}70%{background:#fdf7f8}100%{background:transparent}}
+  .status{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .status.ok{color:var(--green);background:#e5f5ee}
+  .status.pend{color:#9c1f2f;background:var(--red-soft)}
+  .statline{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin:-4px 0 12px}
+  .statline b{color:var(--ink)}
+  .wallets{overflow:hidden}
+  .wrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink2)}
+  .wrow:nth-child(even){background:#f8fafd}
+  .wrow:last-child{border-bottom:0}
+
+  .callout{margin-top:14px;padding:14px;border-radius:12px;background:var(--red-soft);border:1px solid var(--red-line)}
+  .callout .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.13em;background:#f6d9dd;color:#9c1f2f;padding:4px 8px;border-radius:6px;margin-bottom:9px}
+  .callout p{margin:0;font-size:14.5px;font-weight:700}
+
+  footer{margin-top:40px;text-align:center;padding-top:22px;border-top:1px solid var(--line)}
+  footer .secure{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+  footer .secure svg{width:12px;height:12px}
+
+  /* ---------- admin ---------- */
+  .atabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+  .atabs::-webkit-scrollbar{display:none}
+  .atab{flex:0 0 auto;font-size:12.5px;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--muted);cursor:pointer}
+  .atab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .apanel{display:none} .apanel.on{display:block}
+  .f{margin-bottom:13px}
+  .f label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+  .f input,.f textarea,.f select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line2);background:#fbfcff;font-family:inherit;font-size:13.5px;color:var(--ink);outline:none}
+  .f input:focus,.f textarea:focus,.f select:focus{border-color:#8ea4c6;background:#fff;box-shadow:0 0 0 3px rgba(178,34,52,.1)}
+  .f textarea{min-height:90px;resize:vertical;line-height:1.55}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .rowitem{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#fcfdff}
+  .rowitem .del{justify-self:end;font-size:11px;font-weight:700;color:var(--red);background:none;border:0;cursor:pointer;padding:2px 0}
+  .addrow{width:100%;padding:11px;border:1px dashed #b8c6dc;border-radius:11px;background:#f6f9fd;color:var(--blue);font-weight:600;font-size:12.5px;cursor:pointer}
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .thumb{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;background:#dde5f1}
+  .thumb img,.thumb video{width:100%;height:100%;object-fit:cover}
+  .thumb button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(10,31,68,.8);color:#fff;font-size:12px;cursor:pointer;line-height:1}
+  .drop{border:1.5px dashed #b8c6dc;border-radius:12px;padding:18px;text-align:center;background:#f7f9fd;cursor:pointer;font-size:12.5px;color:var(--muted)}
+  .drop b{color:var(--blue)}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .barbtn{flex:1 1 auto;padding:12px;border-radius:11px;border:1px solid var(--line2);background:#fff;font-weight:600;font-size:12.5px;cursor:pointer;color:var(--ink)}
+  .barbtn.save{background:var(--blue);border-color:var(--blue);color:#fff}
+  .barbtn.danger{color:var(--red);border-color:var(--red-line);background:#fff8f9}
+  .login{max-width:340px;margin:40px auto;text-align:center}
+  .login .lock{width:52px;height:52px;border-radius:15px;background:var(--red-soft);display:grid;place-items:center;margin:0 auto 14px}
+  .login .lock svg{width:22px;height:22px;color:var(--red)}
+  .hint{font-size:11.5px;color:var(--faint);margin-top:10px}
+
+  /* ---------- overlays ---------- */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;padding:11px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:99;pointer-events:none;font-family:Inter,sans-serif;box-shadow:0 12px 30px rgba(4,12,30,.35)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .modal{position:fixed;inset:0;background:rgba(6,14,32,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:24px;z-index:98}
+  .modal.on{display:flex}
+  .modalbox{background:#fff;border-radius:18px;padding:18px;text-align:center;max-width:300px;width:100%}
+  .modalbox .qr{display:grid;place-items:center;padding:12px}
+  .modalbox .qr img,.modalbox .qr canvas{max-width:100%}
+  .lightbox{position:fixed;inset:0;background:rgba(4,10,24,.94);display:none;align-items:center;justify-content:center;padding:18px;z-index:99}
+  .lightbox.on{display:flex}
+  .lightbox img,.lightbox video{max-width:100%;max-height:86vh;border-radius:12px}
+  .lclose{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:19px;cursor:pointer}
+
+  @media (max-width:520px){
+    .gallery{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .actions.row .btn{flex:1 1 140px}
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="stripe"></div>
+  <h2 class="sr-only">Crypto giveaway event site with admin studio</h2>
+
+  <header class="topbar">
+    <div class="brandrow">
+      <button class="brandbtn" data-nav="home">
+        <span class="brand" id="brandText">Elon Musk</span>
+      </button>
+    </div>
+    <div class="ticker" id="ticker"></div>
+    <div id="subbar"></div>
+  </header>
+
+  <main class="col" id="main"></main>
+  <div class="toast" id="toast"></div>
+  <div class="modal" id="qrModal"><div class="modalbox"><div class="qr" id="qrHolder"></div><p class="tiny muted" id="qrCap" style="margin:10px 0 12px">Scan to pay</p><button class="btn btn-outline btn-sm" style="width:100%" data-close-modal>Close</button></div></div>
+  <div class="lightbox" id="lightbox"><button class="lclose" data-close-lightbox>&times;</button><div id="lightboxHolder"></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  const KEY='giveaway_site_v1';
+
+  const DEFAULTS={
+    brand:'Elon Musk', name:'Elon Musk', verifLabel:'Verified event',
+    title:"Elon's Giveaway", headline:'200 BTC / 1500 ETH',
+    lede:'A secure, one-time participation event. Choose your network below to get started.',
+    chips:['Encrypted','Real-time tracking','One-time entry'],
+    prices:{btc:48125.03, eth:1541.15, chgBtc:-1.88, chgEth:-2.04},
+    avatar:'', heroMedia:'', heroMediaType:'image', heroMediaCap:'', gallery:[],
+    founderLabel:'Founder', founderTitle:'Elon Musk', founderDesc:'The founder of this event and one of the main sponsors of the event',
+    poolLabel:'Prize pool', poolAmount:'$20,000,000', poolDesc:'Funded by Donald J. Trump',
+    deadlineLabel:'Deadline', deadlineTitle:'Limited availability', deadlineDesc:'Giveaway will end once the website is taken offline',
+    partLabel:'Participation', partTitle:'Terms of participation', partDesc:'Important: you can only participate in this giveaway ONCE',
+    tiers:[
+      {send:'0.1+ BTC', get:'0.2+ BTC', bonus:''},
+      {send:'0.5+ BTC', get:'1+ BTC', bonus:''},
+      {send:'1+ BTC', get:'2+ BTC', bonus:''},
+      {send:'2+ BTC', get:'4.5+ BTC', bonus:'+25% Bonus'},
+      {send:'3+ BTC', get:'7.5+ BTC', bonus:'+50% Bonus'},
+      {send:'5 BTC', get:'15 BTC', bonus:'+100% Bonus'}
+    ],
+    rulesTitle:'Rules',
+    rules:'In order to receive BTC from our giveaway — you have to send BTC & we will send back to you double the amount, instantly! This is to avoid bad actors exploiting our giveaway.',
+    rulesCalloutTag:'Important', rulesCallout:'You can only participate ONCE!',
+    addrBtc:'bc1qjyzmnts2ts2stuls50rp990k0apqncxnt9uzmz', addrEth:'0x7e6e4b1c9d2a8f3b5c7d9e1f4a6b8c0d2e4f5f6c',
+    countdown:2640,
+    tx:[
+      {coin:'btc', addr:'0xe72a…3f00', amt:'+2.79 BTC', status:'Completed'},
+      {coin:'eth', addr:'0x9923…de8e', amt:'+37.0 ETH', status:'Processing'},
+      {coin:'btc', addr:'0x7e6e…5f6c', amt:'+2.85 BTC', status:'Completed'},
+      {coin:'eth', addr:'0x60d2…1444', amt:'+77.7 ETH', status:'Completed'},
+      {coin:'eth', addr:'0xad4f…50e2', amt:'+12.1 ETH', status:'Processing'},
+      {coin:'btc', addr:'0x3a6a…00e4', amt:'+2.92 BTC', status:'Completed'}
+    ],
+    wallets:['133onKtTiV578AaL…','19xPqwWximByZb66…','1szXskUWix1wi1py…','17UCJRyrEa4RkHxw…','1cNqPhtMzQQci3Ck…','1NjbcaeCKRWk…'],
+    footer:'© 2026 Crypto Giveaway Event. All rights reserved.',
+    password:'venice'
+  };
+
+  const clone=o=>JSON.parse(JSON.stringify(o));
+  let S=load();
+  function load(){
+    let out=clone(DEFAULTS);
+    try{ const raw=localStorage.getItem(KEY); if(raw) out=Object.assign(out, JSON.parse(raw)); }catch(e){}
+    out.tx.forEach((t,i)=>{ if(!t.ts) t.ts=Date.now()-i*47000; });
+    return out;
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch(e){ toast('Storage is full — try smaller media files'); }
+  }
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function setP(o,p,v){ const k=p.split('.'); let t=o; k.slice(0,-1).forEach(x=>{ if(typeof t[x]!=='object'||t[x]===null) t[x]={}; t=t[x]; }); t[k[k.length-1]]=v; }
+
+  const ICO={
+    btc:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M15.3 11.2c.9-.4 1.5-1.2 1.4-2.4-.1-1.6-1.5-2.2-3.2-2.4V4.3h-1.5v2.1h-1.2V4.3H9.3v2.1H6.7v1.5h1.1c.5 0 .7.3.7.7v6.9c0 .4-.2.7-.7.7H6.7v1.6h2.6v2.1h1.5v-2.1h1.2v2.1h1.5v-2.2c2-.2 3.4-.9 3.5-2.7.1-1.4-.6-2.2-1.7-2.6Zm-4.5-3.6c1.2 0 2.6.2 2.6 1.5 0 1.2-1.2 1.5-2.3 1.5h-1.7V7.6h1.4Zm.4 7.4h-1.8v-3h1.8c1.5 0 2.8.3 2.8 1.5 0 1.2-1.3 1.5-2.8 1.5Z"/></svg>',
+    eth:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3 6.5 12.3 12 15.6l5.5-3.3L12 3Zm0 13.9L6.5 13.6 12 21l5.5-7.4-5.5 3.3Z"/></svg>',
+    shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>',
+    clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>',
+    lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>',
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
+    user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1-3.7 3.9-5.5 7.5-5.5s6.5 1.8 7.5 5.5"/></svg>',
+    swap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v14M5 7l3-3 3 3M16 20V6M13 17l3 3 3-3"/></svg>',
+    doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M9 13h6M9 17h4"/></svg>',
+    qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg>',
+    play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>',
+    chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
+  };
+
+  const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const hex=n=>Math.floor(Math.random()*Math.pow(16,n)).toString(16).padStart(n,'0');
+  const rand=(a,b)=>a+Math.random()*(b-a);
+
+  let route = location.hash === '#admin' ? 'admin' : 'home';
+  let coin='btc', authed=sessionStorage.getItem('ga_auth')==='1', adminTab='content';
+  let cd=S.countdown;
+
+  /* ---------- chrome ---------- */
+  function renderTicker(){
+    document.getElementById('ticker').innerHTML=`
+      <div class="pill"><i class="dotlive"></i><span class="coin btc">${ICO.btc}</span><span class="px" id="pb">$${money(S.prices.btc)}</span><span class="pc" id="cb">${S.prices.chgBtc.toFixed(2)}%</span></div>
+      <div class="pill"><i class="dotlive"></i><span class="coin eth">${ICO.eth}</span><span class="px" id="pe">$${money(S.prices.eth)}</span><span class="pc" id="ce">${S.prices.chgEth.toFixed(2)}%</span></div>`;
+    document.getElementById('brandText').textContent=S.brand;
+  }
+  setInterval(()=>{
+    if(!document.getElementById('pb')) return;
+    S.prices.btc=Math.max(1000,S.prices.btc+(Math.random()-.5)*22);
+    S.prices.eth=Math.max(100,S.prices.eth+(Math.random()-.5)*1.4);
+    document.getElementById('pb').textContent='$'+money(S.prices.btc);
+    document.getElementById('pe').textContent='$'+money(S.prices.eth);
+  },4000);
+
+  function renderSubbar(){
+    const el=document.getElementById('subbar');
+    if(route==='home'||route==='admin'){ el.innerHTML=''; return; }
+    el.innerHTML=`<div class="subbar">
+      <button class="ghost" data-nav="${route==='pay'?'rules':route==='rules'?'details':'home'}">${ICO.chev} Back</button>
+      ${route!=='rules'?`<button class="ghost" data-nav="rules">${ICO.chev} Rules</button>`:''}
+      <span style="margin-left:auto" class="tiny muted">${S.headline}</span>
+    </div>`;
+  }
+
+  /* ---------- live feed ---------- */
+  function relTime(ts){
+    const s=Math.max(0,Math.floor((Date.now()-ts)/1000));
+    if(s<8) return 'just now';
+    if(s<60) return s+'s ago';
+    const m=Math.floor(s/60);
+    if(m<60) return m+'m ago';
+    return Math.floor(m/60)+'h ago';
+  }
+  const lastHour=()=>S.tx.filter(t=>Date.now()-t.ts<3600000).length;
+
+  function txRow(t){
+    return `<div class="tx">
+      <span class="coin ${t.coin}">${ICO[t.coin]}</span>
+      <span class="who">${esc(t.addr)}</span>
+      <span class="amt">${esc(t.amt)}<br>
+        <span class="status ${t.status==='Completed'?'ok':'pend'}">${esc(t.status)}</span>
+        <span class="time">${relTime(t.ts)}</span>
+      </span>
+    </div>`;
+  }
+
+  function paintTx(markNew){
+    const list=document.getElementById('txlist');
+    if(!list) return;
+    list.innerHTML=S.tx.map(txRow).join('');
+    if(markNew && list.firstElementChild){
+      const f=list.firstElementChild;
+      f.classList.add('new');
+      setTimeout(()=>f.classList.remove('new'),2100);
+    }
+    const n=document.getElementById('txcount');
+    if(n) n.textContent=lastHour();
+  }
+
+  function pushLive(){
+    if(document.hidden) return;
+    const isBtc=Math.random()<0.55;
+    const amt = isBtc ? '+'+rand(0.12,5.4).toFixed(2)+' BTC'
+                      : '+'+rand(1.4,84).toFixed(1)+' ETH';
+    const t={coin:isBtc?'btc':'eth', addr:'0x'+hex(4)+'…'+hex(4), amt, status:'Processing', ts:Date.now()};
+    S.tx.unshift(t);
+    if(S.tx.length>26) S.tx.length=26;
+    save(); paintTx(true);
+
+    setTimeout(()=>{
+      t.status='Completed';
+      save(); paintTx(false);
+    }, rand(3500,9000));
+  }
+
+  let liveLoop=null, tickLoop=null;
+  function startLive(){
+    clearTimeout(liveLoop); clearInterval(tickLoop);
+    if(route!=='home'&&route!=='pay') return;
+    const cycle=()=>{
+      liveLoop=setTimeout(()=>{
+        if(route==='home'||route==='pay') pushLive();
+        if(route==='home'||route==='pay') cycle();
+      }, rand(6500,15000));
+    };
+    cycle();
+    tickLoop=setInterval(()=>{
+      const list=document.getElementById('txlist');
+      if(!list) return;
+      list.querySelectorAll('.time').forEach((el,i)=>{
+        if(S.tx[i]) el.textContent=relTime(S.tx[i].ts);
+      });
+    },5000);
+  }
+
+  /* ---------- pages ---------- */
+  function pageHome(){
+    const g=S.gallery;
+    return `<section class="page">
+      <div class="hero">
+        <div class="avatarwrap"><div class="avatarring"></div>
+          <div class="avatar">${S.avatar?`<img src="${S.avatar}" alt="${esc(S.name)}">`:esc(S.name.slice(0,2).toUpperCase())}</div>
+        </div>
+        <div class="namerow">${esc(S.name)}<span class="check">${ICO.check}</span></div>
+        <div><span class="verif"><i class="dotlive"></i>${esc(S.verifLabel)}</span></div>
+        <h1 class="h1">${esc(S.title)}</h1>
+        <div class="h2">${esc(S.headline)}</div>
+        <p class="lede">${esc(S.lede)}</p>
+        <div class="chips">
+          ${S.chips.map((c,i)=>`<span>${[ICO.shield,ICO.clock,ICO.lock][i%3]}${esc(c)}</span>`).join('')}
+        </div>
+        <div class="actions row">
+          <button class="btn btn-primary" data-pay="btc"><span class="coin btc sm">${ICO.btc}</span>BTC Giveaway</button>
+          <button class="btn btn-outline" data-pay="eth"><span class="coin eth sm">${ICO.eth}</span>ETH Giveaway</button>
+        </div>
+      </div>
+
+      ${S.heroMedia?`<div class="sec"><div class="hero-media">
+        ${S.heroMediaType==='video'
+          ? `<video src="${S.heroMedia}" controls playsinline ${S.heroMediaCap?`poster="${S.heroMediaCap}"`:''}></video>`
+          : `<img src="${S.heroMedia}" alt="Event highlight">`}
+        <span class="badge-today"><i></i>Today</span>
+      </div></div>`:''}
+
+      <div class="sec">
+        <div class="sec-head"><span class="sec-title">Event details</span></div>
+        <p class="sec-sub">Everything you need to know before participating</p>
+        <div class="card fcard" style="--accent:#1b3a8c;--tint:#e6ecf8">
+          <div class="icontile">${ICO.user}</div>
+          <div class="eyebrow">${esc(S.founderLabel)}</div>
+          <h3>${esc(S.founderTitle)}</h3><p>${esc(S.founderDesc)}</p>
+        </div>
+        <div class="card fcard" style="--accent:#b22234;--tint:#fbeaec">
+          <div class="icontile">${ICO.swap}</div>
+          <div class="eyebrow">${esc(S.poolLabel)}</div>
+          <h3>${esc(S.poolAmount)}</h3><p>${esc(S.poolDesc)}</p>
+        </div>
+        <div class="card fcard" style="--accent:#12295c;--tint:#e6ecf8">
+          <div class="icontile">${ICO.clock}</div>
+          <div class="eyebrow">${esc(S.deadlineLabel)}</div>
+          <h3>${esc(S.deadlineTitle)}</h3><p>${esc(S.deadlineDesc)}</p>
+        </div>
+        <div class="card fcard" style="--accent:#8c1a29;--tint:#fbeaec">
+          <div class="icontile">${ICO.doc}</div>
+          <div class="eyebrow">${esc(S.partLabel)}</div>
+          <h3>${esc(S.partTitle)}</h3><p>${esc(S.partDesc)}</p>
+        </div>
+      </div>
+
+      ${g.length?`<div class="sec">
+        <div class="sec-head"><span class="sec-title">Media</span><span class="tiny muted">${g.length} items</span></div>
+        <div class="gallery">${g.map((it,i)=>`
+          <div class="gitem" data-media="${i}">
+            ${it.type==='video'?`<video src="${it.src}" muted playsinline></video><span class="play">${ICO.play}</span>`:`<img src="${it.src}" alt="${esc(it.cap||'')}">`}
+            ${it.cap?`<span class="cap">${esc(it.cap)}</span>`:''}
+          </div>`).join('')}
+        </div>
+      </div>`:''}
+
+      ${txBlock()}
+      ${footerBlock()}
+    </section>`;
+  }
+
+  function txBlock(){
+    return `<div class="sec">
+      <div class="sec-head"><span class="sec-title">Recent transactions</span><span class="live"><i class="dotlive"></i>Live</span></div>
+      <div class="statline"><i class="dotlive"></i><b id="txcount">${lastHour()}</b> received in the last hour</div>
+      <div class="card txlist" id="txlist">${S.tx.map(txRow).join('')}</div>
+    </div>`;
+  }
+  function footerBlock(){
+    return `<footer><div class="tiny muted">${esc(S.footer)}</div>
+      <div class="secure">${ICO.lock} Secure connection</div></footer>`;
+  }
+
+  function pageDetails(){
+    return `<section class="page">
+      <div class="sec" style="margin-top:22px">
+        <div class="sec-head"><span class="sec-title">Example</span></div>
+        <div class="card tiers">
+          <div class="exlabel">Send &amp; receive</div>
+          <div class="tierwrap">${S.tiers.map(t=>`
+            <div class="tier">Send <b>${esc(t.send)}</b><span class="coin btc sm">${ICO.btc}</span>
+              <span class="arrow">${ICO.arrow}</span> get <b>${esc(t.get)}</b><span class="coin btc sm">${ICO.btc}</span>
+              ${t.bonus?`<span class="bonus">${esc(t.bonus)}</span>`:''}
+            </div>`).join('')}</div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="countdown">${ICO.clock}<span class="cd" id="cd">--:--</span></div>
+        <div class="card paycard" style="margin-top:14px">
+          <p class="fieldlabel">Send BTC to the contribution address</p>
+          <button class="qrbtn" data-qr="btc">${ICO.qr} Show QR code</button>
+          <div class="addrbox">${esc(S.addrBtc)}</div>
+          <button class="btn btn-primary" style="margin-top:11px" data-copy="${esc(S.addrBtc)}">Copy</button>
+        </div>
+        <div class="scan"><span class="spinner"></span>We're trying to find your transaction…</div>
+        <div class="sec-head" style="margin-top:26px"><span class="sec-title">Participant wallet</span></div>
+        <div class="card wallets">${S.wallets.map(w=>`<div class="wrow"><span>${esc(w)}</span></div>`).join('')}</div>
+      </div>
+      ${footerBlock()}
+    </section>`;
+  }
+
+  function pageRules(){
+    return `<section class="page">
+      <div class="sec" style="margin-top:22px">
+        <div class="card paycard">
+          <h3 class="sec-title" style="font-size:18px;margin:0 0 10px">${esc(S.rulesTitle)}</h3>
+          <p class="sm muted" style="line-height:1.7;margin:0">${esc(S.rules)}</p>
+          <div class="callout"><span class="tag">${esc(S.rulesCalloutTag)}</span><p>${esc(S.rulesCallout)}</p></div>
+        </div>
+        <div class="actions" style="margin-top:16px">
+          <button class="btn btn-primary" data-pay="btc">To participate</button>
+        </div>
+        <div class="card paycard" style="margin-top:22px">
+          <div class="sec-head"><span class="sec-title" style="font-size:14px">Deadline</span></div>
+          <div class="countdown" style="padding:14px">${ICO.clock}<span class="cd" id="cd" style="font-size:26px">--:--</span></div>
+        </div>
+      </div>
+      ${footerBlock()}
+    </section>`;
+  }
+
+  function pagePay(){
+    const isBtc=coin==='btc', addr=isBtc?S.addrBtc:S.addrEth;
+    return `<section class="page">
+      <div class="sec" style="margin-top:22px">
+        <div class="card paycard">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px">
+            <span class="coin ${coin}">${ICO[coin]}</span>
+            <b style="font-size:15px">${isBtc?'BTC':'ETH'} contribution</b>
+          </div>
+          <p class="fieldlabel">Send ${isBtc?'BTC':'ETH'} to the contribution address</p>
+          <button class="qrbtn" data-qr="${coin}">${ICO.qr} Show QR code</button>
+          <div class="addrbox">${esc(addr)}</div>
+          <button class="btn btn-primary" style="margin-top:11px" data-copy="${esc(addr)}">Copy address</button>
+          <div class="tiny muted" style="margin-top:10px;text-align:center">Double payout is sent back to the sending wallet automatically.</div>
+        </div>
+        <div class="scan"><span class="spinner"></span>We're trying to find your transaction…</div>
+        ${txBlock()}
+      </div>
+      ${footerBlock()}
+    </section>`;
+  }
+
+  /* ---------- admin ---------- */
+  function pageAdmin(){
+    if(!authed){
+      return `<section class="page"><div class="login">
+        <div class="lock">${ICO.lock}</div>
+        <h3 style="margin:0 0 6px;font-size:18px">Admin studio</h3>
+        <p class="tiny muted" style="margin:0 0 16px">Edit every part of the live site, upload images and video, manage transactions.</p>
+        <div class="f"><input type="password" id="pw" placeholder="Password" autocomplete="current-password"></div>
+        <button class="btn btn-primary" data-login>Unlock</button>
+        <p class="hint">Reach this page any time at <b>#admin</b> · default password <b>venice</b></p>
+      </div></section>`;
+    }
+    const tabs=[['content','Content'],['media','Media'],['tiers','Tiers'],['tx','Transactions'],['data','Data']];
+    return `<section class="page">
+      <div class="sec" style="margin-top:18px">
+        <div class="sec-head"><span class="sec-title">Admin studio</span><button class="ghost" data-logout>Lock</button></div>
+        <div class="atabs">${tabs.map(([k,l])=>`<button class="atab ${adminTab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
+
+        <div class="apanel ${adminTab==='content'?'on':''}">
+          <div class="f"><label>Brand label</label><input data-path="brand" value="${esc(S.brand)}"></div>
+          <div class="grid2">
+            <div class="f"><label>Display name</label><input data-path="name" value="${esc(S.name)}"></div>
+            <div class="f"><label>Verified badge</label><input data-path="verifLabel" value="${esc(S.verifLabel)}"></div>
+          </div>
+          <div class="f"><label>Headline title</label><input data-path="title" value="${esc(S.title)}"></div>
+          <div class="f"><label>Big amount</label><input data-path="headline" value="${esc(S.headline)}"></div>
+          <div class="f"><label>Subtitle</label><textarea data-path="lede">${esc(S.lede)}</textarea></div>
+          <div class="f"><label>Trust chips (one per line)</label><textarea data-list="chips">${esc(S.chips.join('\n'))}</textarea></div>
+          <div class="grid2">
+            <div class="f"><label>BTC price</label><input type="number" step="0.01" data-path="prices.btc" value="${S.prices.btc}"></div>
+            <div class="f"><label>BTC change %</label><input type="number" step="0.01" data-path="prices.chgBtc" value="${S.prices.chgBtc}"></div>
+            <div class="f"><label>ETH price</label><input type="number" step="0.01" data-path="prices.eth" value="${S.prices.eth}"></div>
+            <div class="f"><label>ETH change %</label><input type="number" step="0.01" data-path="prices.chgEth" value="${S.prices.chgEth}"></div>
+          </div>
+          <div class="grid2">
+            <div class="f"><label>Founder label</label><input data-path="founderLabel" value="${esc(S.founderLabel)}"></div>
+            <div class="f"><label>Founder name</label><input data-path="founderTitle" value="${esc(S.founderTitle)}"></div>
+          </div>
+          <div class="f"><label>Founder description</label><textarea data-path="founderDesc">${esc(S.founderDesc)}</textarea></div>
+          <div class="grid2">
+            <div class="f"><label>Pool label</label><input data-path="poolLabel" value="${esc(S.poolLabel)}"></div>
+            <div class="f"><label>Pool amount</label><input data-path="poolAmount" value="${esc(S.poolAmount)}"></div>
+          </div>
+          <div class="f"><label>Pool description</label><textarea data-path="poolDesc">${esc(S.poolDesc)}</textarea></div>
+          <div class="grid2">
+            <div class="f"><label>Deadline title</label><input data-path="deadlineTitle" value="${esc(S.deadlineTitle)}"></div>
+            <div class="f"><label>Deadline description</label><input data-path="deadlineDesc" value="${esc(S.deadlineDesc)}"></div>
+          </div>
+          <div class="grid2">
+            <div class="f"><label>Participation title</label><input data-path="partTitle" value="${esc(S.partTitle)}"></div>
+            <div class="f"><label>Participation note</label><input data-path="partDesc" value="${esc(S.partDesc)}"></div>
+          </div>
+          <div class="f"><label>Rules text</label><textarea data-path="rules">${esc(S.rules)}</textarea></div>
+          <div class="grid2">
+            <div class="f"><label>Callout tag</label><input data-path="rulesCalloutTag" value="${esc(S.rulesCalloutTag)}"></div>
+            <div class="f"><label>Callout text</label><input data-path="rulesCallout" value="${esc(S.rulesCallout)}"></div>
+          </div>
+          <div class="grid2">
+            <div class="f"><label>BTC address</label><input data-path="addrBtc" value="${esc(S.addrBtc)}"></div>
+            <div class="f"><label>ETH address</label><input data-path="addrEth" value="${esc(S.addrEth)}"></div>
+          </div>
+          <div class="grid2">
+            <div class="f"><label>Countdown (seconds)</label><input type="number" data-path="countdown" value="${S.countdown}"></div>
+            <div class="f"><label>Admin password</label><input data-path="password" value="${esc(S.password)}"></div>
+          </div>
+          <div class="f"><label>Footer text</label><input data-path="footer" value="${esc(S.footer)}"></div>
+        </div>
+
+        <div class="apanel ${adminTab==='media'?'on':''}">
+          <div class="f"><label>Profile photo</label>
+            <div class="drop" data-upload="avatar"><b>Upload image</b><br>square, under 1.5 MB</div>
+            ${S.avatar?`<div class="thumbs"><div class="thumb"><img src="${S.avatar}"><button data-delavatar>&times;</button></div></div>`:''}
+          </div>
+          <div class="f"><label>Featured banner (image or video)</label>
+            <div class="drop" data-upload="hero"><b>Upload banner</b><br>image or video, under 6 MB</div>
+            <div class="f" style="margin-top:10px"><input data-path="heroMediaCap" value="${esc(S.heroMediaCap)}" placeholder="Poster image URL (optional)"></div>
+            ${S.heroMedia?`<div class="thumbs"><div class="thumb">${S.heroMediaType==='video'?`<video src="${S.heroMedia}" muted></video>`:`<img src="${S.heroMedia}">`}<button data-delhero>&times;</button></div></div>`:''}
+          </div>
+          <div class="f"><label>Gallery</label>
+            <div class="drop" data-upload="gallery"><b>Add to gallery</b><br>images or videos</div>
+            <div class="thumbs">${S.gallery.map((g,i)=>`<div class="thumb">${g.type==='video'?`<video src="${g.src}" muted></video>`:`<img src="${g.src}">`}<button data-delgallery="${i}">&times;</button></div>`).join('')}</div>
+          </div>
+        </div>
+
+        <div class="apanel ${adminTab==='tiers'?'on':''}">
+          ${S.tiers.map((t,i)=>`<div class="rowitem">
+            <div class="grid2">
+              <div class="f" style="margin:0"><label>Send</label><input data-path="tiers.${i}.send" value="${esc(t.send)}"></div>
+              <div class="f" style="margin:0"><label>Receive</label><input data-path="tiers.${i}.get" value="${esc(t.get)}"></div>
+            </div>
+            <div class="f" style="margin:0"><label>Bonus badge</label><input data-path="tiers.${i}.bonus" value="${esc(t.bonus)}"></div>
+            <button class="del" data-deltier="${i}">Remove tier</button>
+          </div>`).join('')}
+          <button class="addrow" data-addtier>+ Add tier</button>
+        </div>
+
+        <div class="apanel ${adminTab==='tx'?'on':''}">
+          <p class="tiny muted">New entries appear on the live feed every few seconds. Anything you add here stays until you remove it.</p>
+          ${S.tx.map((t,i)=>`<div class="rowitem">
+            <div class="grid2">
+              <div class="f" style="margin:0"><label>Coin</label><select data-path="tx.${i}.coin"><option value="btc" ${t.coin==='btc'?'selected':''}>BTC</option><option value="eth" ${t.coin==='eth'?'selected':''}>ETH</option></select></div>
+              <div class="f" style="margin:0"><label>Status</label><select data-path="tx.${i}.status"><option ${t.status==='Completed'?'selected':''}>Completed</option><option ${t.status==='Processing'?'selected':''}>Processing</option></select></div>
+            </div>
+            <div class="f" style="margin:0"><label>Wallet</label><input data-path="tx.${i}.addr" value="${esc(t.addr)}"></div>
+            <div class="f" style="margin:0"><label>Amount</label><input data-path="tx.${i}.amt" value="${esc(t.amt)}"></div>
+            <button class="del" data-deltx="${i}">Remove</button>
+          </div>`).join('')}
+          <button class="addrow" data-addtx>+ Add transaction</button>
+          <div class="f" style="margin-top:16px"><label>Participant wallets (one per line)</label><textarea data-list="wallets">${esc(S.wallets.join('\n'))}</textarea></div>
+        </div>
+
+        <div class="apanel ${adminTab==='data'?'on':''}">
+          <p class="tiny muted">Everything is stored locally on this device. Export a JSON backup to move it, or paste one to restore.</p>
+          <div class="f"><label>Backup JSON</label><textarea id="jsonio" placeholder="Paste a backup here, then press Import"></textarea></div>
+          <div class="bar">
+            <button class="barbtn" data-export>Export</button>
+            <button class="barbtn" data-import>Import</button>
+            <button class="barbtn danger" data-reset>Reset all</button>
+          </div>
+        </div>
+
+        <div class="bar"><button class="barbtn save" data-save>Save changes</button></div>
+        <div class="bar"><button class="barbtn" data-nav="home">View live site</button></div>
+      </div>
+    </section>`;
+  }
+
+  /* ---------- router ---------- */
+  function render(){
+    const main=document.getElementById('main');
+    main.innerHTML = route==='admin'?pageAdmin()
+      : route==='details'?pageDetails()
+      : route==='rules'?pageRules()
+      : route==='pay'?pagePay()
+      : pageHome();
+    renderTicker(); renderSubbar();
+    if(route==='details'||route==='rules') startCountdown();
+    startLive();
+  }
+  function go(r){
+    route=r; render();
+    try{
+      const url = r==='admin' ? location.pathname+location.search+'#admin'
+                              : location.pathname+location.search;
+      history.replaceState(null,'',url);
+    }catch(e){ location.hash = r==='admin'?'admin':''; }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  /* ---------- countdown ---------- */
+  let cdTimer=null;
+  function startCountdown(){
+    clearInterval(cdTimer);
+    const paint=()=>{
+      const el=document.getElementById('cd'); if(!el) return;
+      const m=Math.floor(cd/60), s=cd%60;
+      el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    };
+    paint();
+    cdTimer=setInterval(()=>{ cd=cd>0?cd-1:Number(S.countdown); paint(); },1000);
+  }
+
+  /* ---------- toast / modal ---------- */
+  let tt=null;
+  function toast(msg){
+    const t=document.getElementById('toast');
+    t.textContent=msg; t.classList.add('on');
+    clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200);
+  }
+  function showQR(which){
+    const holder=document.getElementById('qrHolder');
+    const val=which==='eth'?S.addrEth:S.addrBtc;
+    holder.innerHTML='';
+    document.getElementById('qrCap').textContent='Scan to send '+(which==='eth'?'ETH':'BTC');
+    try{
+      new QRCode(holder,{text:val,width:200,height:200,colorDark:'#0a1f44',colorLight:'#ffffff'});
+    }catch(e){ holder.innerHTML='<img alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(val)+'">'; }
+    document.getElementById('qrModal').classList.add('on');
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click',e=>{
+    const nav=e.target.closest('[data-nav]');
+    if(nav){ go(nav.dataset.nav); return; }
+
+    const pay=e.target.closest('[data-pay]');
+    if(pay){ coin=pay.dataset.pay; go('pay'); return; }
+
+    const cp=e.target.closest('[data-copy]');
+    if(cp){
+      const v=cp.dataset.copy;
+      const done=()=>toast('Address copied');
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done,done);
+      else{ const ta=document.createElement('textarea'); ta.value=v; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+      return;
+    }
+
+    const qr=e.target.closest('[data-qr]');
+    if(qr){ showQR(qr.dataset.qr); return; }
+    if(e.target.closest('[data-close-modal]')){ document.getElementById('qrModal').classList.remove('on'); return; }
+
+    const med=e.target.closest('[data-media]');
+    if(med){
+      const it=S.gallery[+med.dataset.media]; if(!it) return;
+      const h=document.getElementById('lightboxHolder');
+      h.innerHTML = it.type==='video'?`<video src="${it.src}" controls autoplay playsinline></video>`:`<img src="${it.src}" alt="">`;
+      document.getElementById('lightbox').classList.add('on'); return;
+    }
+    if(e.target.closest('[data-close-lightbox]')||e.target.id==='lightbox'){
+      document.getElementById('lightbox').classList.remove('on');
+      document.getElementById('lightboxHolder').innerHTML=''; return;
+    }
+
+    /* admin */
+    if(e.target.closest('[data-login]')){
+      const pw=document.getElementById('pw').value;
+      if(pw===S.password){ authed=true; sessionStorage.setItem('ga_auth','1'); toast('Unlocked'); render(); }
+      else toast('Wrong password');
+      return;
+    }
+    if(e.target.closest('[data-logout]')){ authed=false; sessionStorage.removeItem('ga_auth'); render(); return; }
+    const tab=e.target.closest('[data-tab]');
+    if(tab){ adminTab=tab.dataset.tab; render(); return; }
+    if(e.target.closest('[data-save]')){ collect(); save(); toast('Saved'); return; }
+    if(e.target.closest('[data-addtier]')){ collect(); S.tiers.push({send:'',get:'',bonus:''}); save(); render(); return; }
+    const dt=e.target.closest('[data-deltier]');
+    if(dt){ collect(); S.tiers.splice(+dt.dataset.deltier,1); save(); render(); return; }
+    if(e.target.closest('[data-addtx]')){ collect(); S.tx.unshift({coin:'btc',addr:'0x0000…0000',amt:'+0.00 BTC',status:'Processing',ts:Date.now()}); save(); render(); return; }
+    const dx=e.target.closest('[data-deltx]');
+    if(dx){ collect(); S.tx.splice(+dx.dataset.deltx,1); save(); render(); return; }
+    const dg=e.target.closest('[data-delgallery]');
+    if(dg){ S.gallery.splice(+dg.dataset.delgallery,1); save(); render(); return; }
+    if(e.target.closest('[data-delavatar]')){ S.avatar=''; save(); render(); return; }
+    if(e.target.closest('[data-delhero]')){ S.heroMedia=''; S.heroMediaCap=''; save(); render(); return; }
+    if(e.target.closest('[data-export]')){
+      const ta=document.getElementById('jsonio'); ta.value=JSON.stringify(S,null,2); ta.select();
+      try{ navigator.clipboard.writeText(ta.value); toast('Backup copied'); }catch(err){ toast('Backup generated'); }
+      return;
+    }
+    if(e.target.closest('[data-import]')){
+      try{ const o=JSON.parse(document.getElementById('jsonio').value); S=Object.assign(clone(DEFAULTS),o); S.tx.forEach((t,i)=>{ if(!t.ts) t.ts=Date.now()-i*47000; }); save(); toast('Imported'); render(); }
+      catch(err){ toast('Invalid JSON'); }
+      return;
+    }
+    if(e.target.closest('[data-reset]')){
+      if(confirm('Reset everything to the default content?')){ S=clone(DEFAULTS); S.tx.forEach((t,i)=>{ t.ts=Date.now()-i*47000; }); save(); cd=S.countdown; toast('Reset'); render(); }
+      return;
+    }
+
+    const up=e.target.closest('[data-upload]');
+    if(up){
+      const mode=up.dataset.upload;
+      const inp=document.createElement('input');
+      inp.type='file'; inp.accept = mode==='hero'?'image/*,video/*':'image/*';
+      inp.onchange=()=>{
+        const f=inp.files[0]; if(!f) return;
+        if(f.size>6*1024*1024){ toast('File is large — keep it under 6 MB'); }
+        const r=new FileReader();
+        r.onload=()=>{
+          if(mode==='avatar') S.avatar=r.result;
+          else if(mode==='hero'){ S.heroMedia=r.result; S.heroMediaType=f.type.startsWith('video')?'video':'image'; }
+          else S.gallery.unshift({type:f.type.startsWith('video')?'video':'image',src:r.result,cap:''});
+          save(); render();
+        };
+        r.readAsDataURL(f);
+      };
+      inp.click();
+    }
+  });
+
+  document.addEventListener('keydown',e=>{
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+    if(!typing && e.shiftKey && e.key.toLowerCase()==='a'){ go('admin'); return; }
+    if(e.key==='Enter' && e.target.id==='pw'){ const b=document.querySelector('[data-login]'); if(b) b.click(); }
+  });
+
+  window.addEventListener('hashchange',()=>{
+    const want = location.hash==='#admin' ? 'admin' : 'home';
+    if(want!==route) { route=want; render(); }
+  });
+
+  function collect(){
+    document.querySelectorAll('[data-path]').forEach(el=>{
+      const p=el.dataset.path;
+      setP(S,p, el.type==='number'? Number(el.value||0) : el.value);
+    });
+    document.querySelectorAll('[data-list]').forEach(el=>{
+      S[el.dataset.list]=el.value.split('\n').map(x=>x.trim()).filter(Boolean);
+    });
+  }
+
+  cd=S.countdown;
+  render();
+})();
+</script>
+</body>
+</html>
